@@ -463,7 +463,7 @@ function cyrillicToLatinTranslit(text, alphabet) {
 	return result.join('')
 }
 
-function latinToCyrillicTranslit(text, alphabet) {
+function latinToCyrillicTranslit(text) {
 	let result = []
 	let i = 0
 
@@ -476,17 +476,17 @@ function latinToCyrillicTranslit(text, alphabet) {
 		let pref2 = text.slice(i, i + 2).toLowerCase() === text.slice(i, i + 2)
 		let pref1 = text[i].toLowerCase() === text[i]
 
-		if (i < text.length - 2 && reverseAlphabet[char3]) {
-			result.push(toCorPref(reverseAlphabet[char3], pref3))
+		if (i < text.length - 2 && latinToCyrillic[char3]) {
+			result.push(toCorPref(latinToCyrillic[char3], pref3))
 			i += 3
-		} else if (i < text.length - 1 && reverseAlphabet[char2]) {
-			result.push(toCorPref(reverseAlphabet[char2], pref2))
+		} else if (i < text.length - 1 && latinToCyrillic[char2]) {
+			result.push(toCorPref(latinToCyrillic[char2], pref2))
 			i += 2
-		} else if (reverseAlphabet[char1]) {
-			result.push(toCorPref(reverseAlphabet[char1], pref1))
+		} else if (latinToCyrillic[char1]) {
+			result.push(toCorPref(latinToCyrillic[char1], pref1))
 			i += 1
 		} else {
-			result.push(char1)
+			result.push(char1) 
 			i += 1
 		}
 	}
