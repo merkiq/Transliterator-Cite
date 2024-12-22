@@ -13,7 +13,7 @@
       src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
     ></script>
     <link rel="stylesheet" href="styles/style.css" />
-    <title>Language Translator</title>
+    <title>Transliterator</title>
   </head>
   <body>
     <div class="mode">
@@ -28,12 +28,18 @@
     </div>
     <div class="container">
       <div class="card input-wrapper">
+        <div class="from"></div>
+        <span class="heading">Схема:</span>
+        <form class="dropdown-container">
+          <select class="dropdown-toggle" id="selectMethod">
+          </select>
+        </form>
         <div class="from">
-          <span class="heading">From :</span>
+          <span class="heading">C :</span>
           <div class="dropdown-container" id="input-language">
             <div class="dropdown-toggle">
               <ion-icon name="globe-outline"></ion-icon>
-              <span class="selected" data-value="auto">Cyrilic to Latin</span>
+              <span class="selected" data-value="auto">Кириллицы на латынь</span>
               <ion-icon name="chevron-down-outline"></ion-icon>
             </div>
             <ul class="dropdown-menu">
@@ -47,14 +53,14 @@
             id="input-text"
             cols="30"
             rows="10"
-            placeholder="Enter your text here"
+            placeholder="Введите текст"
           ></textarea>
           <div class="chars"><span id="input-chars">0</span> / 5000</div>
         </div>
         <div class="card-bottom">
-          <p>Or choose your document!</p>
+          <p>Или выберете документ!</p>
           <label for="upload-document">
-            <span id="upload-title">Choose File</span>
+            <span id="upload-title">Выбрать файл</span>
             <ion-icon name="cloud-upload-outline"></ion-icon>
             <input type="file" id="upload-document" hidden />
           </label>
@@ -69,11 +75,11 @@
 
       <div class="card output-wrapper">
         <div class="to">
-          <span class="heading">Result :</span>
+          <span class="heading">Результат :</span>
           <div class="dropdown-container-2" id="output-language">
             <div class="dropdown-toggle">
               <ion-icon name="globe-outline"></ion-icon>
-              <span class="selected" data-value="en">Latin to Cyrilic</span>
+              <span class="selected" data-value="en">Латыни на кириллицу(только для обратимой)</span>
               <ion-icon name="chevron-down-outline"></ion-icon>
             </div>
             <ul class="dropdown-menu">
@@ -86,13 +92,13 @@
           id="output-text"
           cols="30"
           rows="10"
-          placeholder="Translitareted text will appear here"
+          placeholder="Результат появится здесь"
           disabled
         ></textarea>
         <div class="card-bottom">
-          <p>Download as a document!</p>
+          <p>Скачать как документ!</p>
           <button id="download-btn">
-            <span>Download</span>
+            <span>Cкачать</span>
             <ion-icon name="cloud-download-outline"></ion-icon>
           </button>
         </div>

@@ -1,13 +1,13 @@
 const languages = [
 	{
 		no: '0',
-		name: 'Cyrilic to Latin',
+		name: 'Кириллицы на латынь',
 		native: 'j',
 		code: 'cr-ln',
 	},
 	{
 		no: '1',
-		name: 'Latin to Cyrilic',
+		name: 'Латыни на кириллицу(только для обратимой)',
 		native: 'o',
 		code: 'ln-cr',
 	},

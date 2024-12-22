@@ -1,113 +1,448 @@
-const dropdowns = document.querySelectorAll(".dropdown-container"),
-  inputLanguageDropdown = document.querySelector("#input-language"),
-  outputLanguageDropdown = document.querySelector("#output-language");
-
-function populateDropdown(dropdown, options) {
-  dropdown.querySelector("ul").innerHTML = "";
-  options.forEach((option) => {
-    const li = document.createElement("li");
-    const title = option.name;
-    li.innerHTML = title;
-    li.dataset.value = option.code;
-    li.classList.add("option");
-    dropdown.querySelector("ul").appendChild(li);
-  });
+methods = {
+	"Обратимая": {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'JO',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'Y',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'C',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'JSH',
+		Ъ: 'HH',
+		Ы: 'IH',
+		Ь: 'JH',
+		Э: 'EH',
+		Ю: 'JU',
+		Я: 'JA',
+	},
+	'ICAO DOC 9303(международная)': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'E',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'I',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'TS',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SHCH',
+		Ъ: 'IE',
+		Ы: 'Y',
+		Ь: '',
+		Э: 'E',
+		Ю: 'IU',
+		Я: 'IA',
+	},
+	"Википедия": {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'YO',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'Y',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'TS',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SHCH',
+		Ъ: '',
+		Ы: 'Y',
+		Ь: '',
+		Э: 'E',
+		Ю: 'YU',
+		Я: 'YA',
+	},
+	'Яндекс.Карты': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'YO',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'Y',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'TS',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SCH',
+		Ъ: '',
+		Ы: 'Y',
+		Ь: '',
+		Э: 'E',
+		Ю: 'YU',
+		Я: 'YA',
+	},
+	"МосМетро": {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'E',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'Y',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'TS',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SCH',
+		Ъ: '',
+		Ы: 'Y',
+		Ь: '',
+		Э: 'E',
+		Ю: 'YU',
+		Я: 'YA',
+	},
+	'ГОСТ 7.79-2000 / ISO 9:1995': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'Ё',
+		Ж: 'Ž',
+		З: 'Z',
+		И: 'I',
+		Й: 'J',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'H',
+		Ц: 'C',
+		Ч: 'Č',
+		Ш: 'Š',
+		Щ: 'Ŝ',
+		Ъ: 'ʺ',
+		Ы: 'Y',
+		Ь: 'ʹ',
+		Э: 'È',
+		Ю: 'Û',
+		Я: 'Â',
+	},
+	'ГОСТ Р 52290-2004': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'YO',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'Y',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'KH',
+		Ц: 'TS',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SHCH',
+		Ъ: "'",
+		Ы: 'Y',
+		Ь: "'",
+		Э: 'E',
+		Ю: 'YU',
+		Я: 'YA',
+	},
+	'ГОСТ Р 7.0.34-2014': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'YO',
+		Ж: 'ZH',
+		З: 'Z',
+		И: 'I',
+		Й: 'J',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'X',
+		Ц: 'C',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SHH',
+		Ъ: "''",
+		Ы: 'Y',
+		Ь: "'",
+		Э: 'E',
+		Ю: 'YU',
+		Я: 'YA',
+	},
+	'UNGEGN 1987 V/18': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'Ё',
+		Ж: 'Ž',
+		З: 'Z',
+		И: 'I',
+		Й: 'J',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'H',
+		Ц: 'C',
+		Ч: 'Č',
+		Ш: 'Š',
+		Щ: 'ŠČ',
+		Ъ: 'ʺ',
+		Ы: 'Y',
+		Ь: 'ʹ',
+		Э: 'È',
+		Ю: 'JU',
+		Я: 'JA',
+	},
+	'Для телеграмм': {
+		А: 'A',
+		Б: 'B',
+		В: 'V',
+		Г: 'G',
+		Д: 'D',
+		Е: 'E',
+		Ё: 'E',
+		Ж: 'J',
+		З: 'Z',
+		И: 'I',
+		Й: 'I',
+		К: 'K',
+		Л: 'L',
+		М: 'M',
+		Н: 'N',
+		О: 'O',
+		П: 'P',
+		Р: 'R',
+		С: 'S',
+		Т: 'T',
+		У: 'U',
+		Ф: 'F',
+		Х: 'H',
+		Ц: 'C',
+		Ч: 'CH',
+		Ш: 'SH',
+		Щ: 'SC',
+		Ъ: '',
+		Ы: 'Y',
+		Ь: '',
+		Э: 'E',
+		Ю: 'IU',
+		Я: 'IA',
+	},
 }
 
-populateDropdown(inputLanguageDropdown, languages);
-populateDropdown(outputLanguageDropdown, languages);
+const dropdowns = document.querySelectorAll('.dropdown-container'),
+	inputLanguageDropdown = document.querySelector('#input-language'),
+	outputLanguageDropdown = document.querySelector('#output-language')
 
-dropdowns.forEach((dropdown) => {
-  dropdown.addEventListener("click", (e) => {
-    dropdown.classList.toggle("active");
-  });
+function populateDropdown(dropdown, options) {
+	dropdown.querySelector('ul').innerHTML = ''
+	options.forEach(option => {
+		const li = document.createElement('li')
+		const title = option.name
+		li.innerHTML = title
+		li.dataset.value = option.code
+		li.classList.add('option')
+		dropdown.querySelector('ul').appendChild(li)
+	})
+}
 
-  dropdown.querySelectorAll(".option").forEach((item) => {
-    item.addEventListener("click", (e) => {
-      //remove active class from current dropdowns
-      dropdown.querySelectorAll(".option").forEach((item) => {
-        item.classList.remove("active");
-      });
-      item.classList.add("active");
-      const selected = dropdown.querySelector(".selected");
-      selected.innerHTML = item.innerHTML;
-      selected.dataset.value = item.dataset.value;
-      translate();
-    });
-  });
-});
-document.addEventListener("click", (e) => {
-  dropdowns.forEach((dropdown) => {
-    if (!dropdown.contains(e.target)) {
-      dropdown.classList.remove("active");
-    }
-  });
-});
+populateDropdown(inputLanguageDropdown, languages)
+populateDropdown(outputLanguageDropdown, languages)
 
-const swapBtn = document.querySelector(".swap-position"),
-  inputLanguage = inputLanguageDropdown.querySelector(".selected"),
-  outputLanguage = outputLanguageDropdown.querySelector(".selected"),
-  inputTextElem = document.querySelector("#input-text"),
-  outputTextElem = document.querySelector("#output-text");
+dropdowns.forEach(dropdown => {
+	dropdown.addEventListener('click', e => {
+		dropdown.classList.toggle('active')
+	})
 
-swapBtn.addEventListener("click", (e) => {
-  const temp = inputLanguage.innerHTML;
-  inputLanguage.innerHTML = outputLanguage.innerHTML;
-  outputLanguage.innerHTML = temp;
+	dropdown.querySelectorAll('.option').forEach(item => {
+		item.addEventListener('click', e => {
+			dropdown.querySelectorAll('.option').forEach(item => {
+				item.classList.remove('active')
+			})
+			item.classList.add('active')
+			const selected = dropdown.querySelector('.selected')
+			selected.innerHTML = item.innerHTML
+			selected.dataset.value = item.dataset.value
+			translate()
+		})
+	})
+})
+document.addEventListener('click', e => {
+	dropdowns.forEach(dropdown => {
+		if (!dropdown.contains(e.target)) {
+			dropdown.classList.remove('active')
+		}
+	})
+})
 
-  const tempValue = inputLanguage.dataset.value;
-  inputLanguage.dataset.value = outputLanguage.dataset.value;
-  outputLanguage.dataset.value = tempValue;
+const swapBtn = document.querySelector('.swap-position'),
+	inputLanguage = inputLanguageDropdown.querySelector('.selected'),
+	outputLanguage = outputLanguageDropdown.querySelector('.selected'),
+	inputTextElem = document.querySelector('#input-text'),
+	outputTextElem = document.querySelector('#output-text')
 
-  //swap text
-  const tempInputText = inputTextElem.value;
-  inputTextElem.value = outputTextElem.value;
-  outputTextElem.value = tempInputText;
+swapBtn.addEventListener('click', e => {
+	const temp = inputLanguage.innerHTML
+	inputLanguage.innerHTML = outputLanguage.innerHTML
+	outputLanguage.innerHTML = temp
 
+	const tempValue = inputLanguage.dataset.value
+	inputLanguage.dataset.value = outputLanguage.dataset.value
+	outputLanguage.dataset.value = tempValue
+
+	const tempInputText = inputTextElem.value
+	inputTextElem.value = outputTextElem.value
+	outputTextElem.value = tempInputText
+
+	translate()
+})
+
+const methodSelect = document.getElementById('selectMethod')
+
+
+methodSelect.addEventListener('change', (e) => {
   translate();
 });
 
-// Словарь для прямой транслитерации (кириллица -> латиница)
-const cyrillicToLatin = {
-	А: 'A',
-	Б: 'B',
-	В: 'V',
-	Г: 'G',
-	Д: 'D',
-	Е: 'E',
-	Ё: 'JO',
-	Ж: 'ZH',
-	З: 'Z',
-	И: 'I',
-	Й: 'Y',
-	К: 'K',
-	Л: 'L',
-	М: 'M',
-	Н: 'N',
-	О: 'O',
-	П: 'P',
-	Р: 'R',
-	С: 'S',
-	Т: 'T',
-	У: 'U',
-	Ф: 'F',
-	Х: 'KH',
-	Ц: 'C',
-	Ч: 'CH',
-	Ш: 'SH',
-	Щ: 'SHH',
-	Ъ: 'HH',
-	Ы: 'IH',
-	Ь: 'JH',
-	Э: 'EH',
-	Ю: 'JU',
-	Я: 'JA',
+function populateMethodsDropdown(methods) {
+	for (const methodName in methods) {
+		const option = document.createElement('option')
+		option.classList.add('item')
+		option.value = methodName
+		option.textContent = methodName
+		methodSelect.appendChild(option)
+	}
 }
 
-// Словарь для обратной транслитерации (латиница -> кириллица)
-const latinToCyrillic = Object.fromEntries(
-	Object.entries(cyrillicToLatin).map(([k, v]) => [v, k])
+populateMethodsDropdown(methods)
+let language = methodSelect.options[methodSelect.selectedIndex].text
+let alphabet = methods[language]
+let reverseAlphabet = Object.fromEntries(
+	Object.entries(alphabet).map(([k, v]) => [v, k])
 )
+console.log(methods)
+console.log(methodSelect)
 
 function toCorPref(char, pref) {
 	return pref
@@ -115,22 +450,20 @@ function toCorPref(char, pref) {
 		: char.charAt(0).toUpperCase() + char.slice(1).toLowerCase()
 }
 
-function cyrillicToLatinTranslit(text) {
+function cyrillicToLatinTranslit(text, alphabet) {
 	let result = []
 
 	for (let char of text) {
-		let pref = char === char.toLowerCase() // Определяем, является ли символ строчным
-		char = char.toUpperCase() // Приводим символ к верхнему регистру
+		let pref = char === char.toLowerCase()
+		char = char.toUpperCase()
+		let translitChar = char in alphabet ? alphabet[char] : char
 
-		// Проверка символа на кириллический алфавит
-		let translitChar = cyrillicToLatin[char] || char // Оставляем символ без изменений, если его нет в словаре
-
-		result.push(toCorPref(translitChar, pref)) // Учитываем регистр символа
+		result.push(toCorPref(translitChar, pref))
 	}
 	return result.join('')
 }
 
-function latinToCyrillicTranslit(text) {
+function latinToCyrillicTranslit(text, alphabet) {
 	let result = []
 	let i = 0
 
@@ -143,17 +476,17 @@ function latinToCyrillicTranslit(text) {
 		let pref2 = text.slice(i, i + 2).toLowerCase() === text.slice(i, i + 2)
 		let pref1 = text[i].toLowerCase() === text[i]
 
-		if (i < text.length - 2 && latinToCyrillic[char3]) {
-			result.push(toCorPref(latinToCyrillic[char3], pref3))
+		if (i < text.length - 2 && reverseAlphabet[char3]) {
+			result.push(toCorPref(reverseAlphabet[char3], pref3))
 			i += 3
-		} else if (i < text.length - 1 && latinToCyrillic[char2]) {
-			result.push(toCorPref(latinToCyrillic[char2], pref2))
+		} else if (i < text.length - 1 && reverseAlphabet[char2]) {
+			result.push(toCorPref(reverseAlphabet[char2], pref2))
 			i += 2
-		} else if (latinToCyrillic[char1]) {
-			result.push(toCorPref(latinToCyrillic[char1], pref1))
+		} else if (reverseAlphabet[char1]) {
+			result.push(toCorPref(reverseAlphabet[char1], pref1))
 			i += 1
 		} else {
-			result.push(char1) // Оставляем символ без изменений
+			result.push(char1)
 			i += 1
 		}
 	}
@@ -161,74 +494,76 @@ function latinToCyrillicTranslit(text) {
 }
 
 function translate() {
+	let method = document.getElementById('selectMethod').value
+	let alphabet = methods[method]
 	const inputText = inputTextElem.value
 	const inputAlphabet =
 		inputLanguageDropdown.querySelector('.selected').innerHTML
 	const outputAlphabet =
 		outputLanguageDropdown.querySelector('.selected').innerHTML
-	//outputTextElem.value, inputText
-  if (inputAlphabet === 'Latin to Cyrilic') {
-		outputTextElem.value = latinToCyrillicTranslit(inputText)
+	if (inputAlphabet === 'Латыни на кириллицу(только для обратимой)') {
+		outputTextElem.value = latinToCyrillicTranslit(inputText, alphabet)
 	} else {
-		outputTextElem.value = cyrillicToLatinTranslit(inputText)
+		outputTextElem.value = cyrillicToLatinTranslit(inputText, alphabet)
 	}
 }
-inputTextElem.addEventListener("input", (e) => {
-  //limit input to 5000 characters
-  if (inputTextElem.value.length > 5000) {
-    inputTextElem.value = inputTextElem.value.slice(0, 5000);
-  }
-  translate();
-});
 
-const uploadDocument = document.querySelector("#upload-document"),
-  uploadTitle = document.querySelector("#upload-title");
+inputTextElem.addEventListener('input', e => {
+	if (inputTextElem.value.length > 5000) {
+		inputTextElem.value = inputTextElem.value.slice(0, 5000)
+	}
+	translate()
+})
 
-uploadDocument.addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (
-    file.type === "application/pdf" ||
-    file.type === "text/plain" ||
-    file.type === "application/msword" ||
-    file.type ===
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-  ) {
-    uploadTitle.innerHTML = file.name;
-    const reader = new FileReader();
-    reader.readAsText(file);
-    reader.onload = (e) => {
-      inputTextElem.value = e.target.result;
-      translate();
-    };
-  } else {
-    alert("Please upload a valid file");
-  }
-});
 
-const downloadBtn = document.querySelector("#download-btn");
+const uploadDocument = document.querySelector('#upload-document'),
+	uploadTitle = document.querySelector('#upload-title')
 
-downloadBtn.addEventListener("click", (e) => {
-  const outputText = outputTextElem.value;
-  const outputLanguage =
-    outputLanguageDropdown.querySelector(".selected").dataset.value;
-  if (outputText) {
-    const blob = new Blob([outputText], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.download = `translated-to-${outputLanguage}.txt`;
-    a.href = url;
-    a.click();
-  }
-});
+uploadDocument.addEventListener('change', e => {
+	const file = e.target.files[0]
+	if (
+		file.type === 'application/pdf' ||
+		file.type === 'text/plain' ||
+		file.type === 'application/msword' ||
+		file.type ===
+			'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+	) {
+		uploadTitle.innerHTML = file.name
+		const reader = new FileReader()
+		reader.readAsText(file)
+		reader.onload = e => {
+			inputTextElem.value = e.target.result
+			translate()
+		}
+	} else {
+		alert('Please upload a valid file')
+	}
+})
 
-const darkModeCheckbox = document.getElementById("dark-mode-btn");
+const downloadBtn = document.querySelector('#download-btn')
 
-darkModeCheckbox.addEventListener("change", () => {
-  document.body.classList.toggle("dark");
-});
+downloadBtn.addEventListener('click', e => {
+	const outputText = outputTextElem.value
+	const outputLanguage =
+		outputLanguageDropdown.querySelector('.selected').dataset.value
+	if (outputText) {
+		const blob = new Blob([outputText], { type: 'text/plain' })
+		const url = URL.createObjectURL(blob)
+		const a = document.createElement('a')
+		a.download = `translated-to-${outputLanguage}.txt`
+		a.href = url
+		a.click()
+	}
+})
 
-const inputChars = document.querySelector("#input-chars");
+const darkModeCheckbox = document.getElementById('dark-mode-btn')
 
-inputTextElem.addEventListener("input", (e) => {
-  inputChars.innerHTML = inputTextElem.value.length;
-});
+darkModeCheckbox.addEventListener('change', () => {
+	document.body.classList.toggle('dark')
+})
+
+const inputChars = document.querySelector('#input-chars')
+
+inputTextElem.addEventListener('input', e => {
+	inputChars.innerHTML = inputTextElem.value.length
+})
