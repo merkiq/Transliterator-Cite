@@ -436,11 +436,7 @@ function populateMethodsDropdown(methods) {
 }
 
 populateMethodsDropdown(methods)
-let language = methodSelect.options[methodSelect.selectedIndex].text
-let alphabet = methods[language]
-let reverseAlphabet = Object.fromEntries(
-	Object.entries(alphabet).map(([k, v]) => [v, k])
-)
+
 console.log(methods)
 console.log(methodSelect)
 
@@ -464,6 +460,9 @@ function cyrillicToLatinTranslit(text, alphabet) {
 }
 
 function latinToCyrillicTranslit(text, alphabet) {
+	let reverseAlphabet = Object.fromEntries(
+		Object.entries(alphabet).map(([k, v]) => [v, k])
+	) 
 	let result = []
 	let i = 0
 
