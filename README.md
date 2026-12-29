@@ -2,7 +2,7 @@
 
 Веб-приложение, которое переводит русский текст в латиницу по разным стандартам — и обратно.
 
-**Демо:** https://transliterator-cite.vercel.app
+**Демо:** https://merkiq.github.io/Transliterator-Cite/
 
 ## Возможности
 
