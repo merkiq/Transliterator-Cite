@@ -1,24 +1,26 @@
-# Транслитератор
+# Transliterator
 
-Веб-приложение, которое переводит русский текст в латиницу по разным стандартам — и обратно.
+A web app that converts Russian Cyrillic text to Latin script using different standards, and back.
 
-**Демо:** https://merkiq.github.io/Transliterator-Cite/
+**Demo:** https://merkiq.github.io/Transliterator-Cite/
 
-## Возможности
+## Features
 
-- 10 схем транслитерации: «Обратимая», ICAO Doc 9303, Википедия, Яндекс.Карты, МосМетро, ГОСТ 7.79-2000 (ISO 9), ГОСТ Р 52290-2004, ГОСТ Р 7.0.34-2014, UNGEGN 1987 и телеграфная
-- Обратный перевод из латиницы в кириллицу (рассчитан на схему «Обратимая»)
-- Перевод сразу по мере набора, до 5000 символов
-- Загрузка текста из `.txt` и скачивание результата
-- Светлая и тёмная тема
+- 10 transliteration schemes, including a reversible one, ICAO Doc 9303, Wikipedia, Yandex Maps, Moscow Metro, GOST 7.79-2000 (ISO 9), GOST R 52290-2004, GOST R 7.0.34-2014, UNGEGN 1987 and telegraph
+- Latin to Cyrillic conversion (designed for the reversible scheme)
+- Converts as you type, up to 5000 characters
+- Load text from a `.txt` file and download the result
+- Light and dark themes
 
-## Технологии
+The interface is in Russian.
 
-HTML, CSS и JavaScript без фреймворков и сборки. Иконки — [Ionicons](https://ionic.io/ionicons).
+## Tech
 
-## Запуск
+HTML, CSS and JavaScript with no frameworks or build step. Icons by [Ionicons](https://ionic.io/ionicons).
 
-Откройте `index.html` в браузере или поднимите локальный сервер:
+## Run
+
+Open `index.html` in a browser, or start a local server:
 
 ```bash
 python3 -m http.server 8000
