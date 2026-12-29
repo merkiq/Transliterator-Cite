@@ -437,9 +437,6 @@ function populateMethodsDropdown(methods) {
 
 populateMethodsDropdown(methods)
 
-console.log(methods)
-console.log(methodSelect)
-
 function toCorPref(char, pref) {
 	return pref
 		? char.toLowerCase()
@@ -485,7 +482,7 @@ function latinToCyrillicTranslit(text, alphabet) {
 			result.push(toCorPref(reverseAlphabet[char1], pref1))
 			i += 1
 		} else {
-			result.push(char1) // Оставляем символ без изменений
+			result.push(text[i]) // Оставляем символ без изменений
 			i += 1
 		}
 	}
@@ -520,22 +517,20 @@ const uploadDocument = document.querySelector('#upload-document'),
 
 uploadDocument.addEventListener('change', e => {
 	const file = e.target.files[0]
-	if (
-		file.type === 'application/pdf' ||
-		file.type === 'text/plain' ||
-		file.type === 'application/msword' ||
-		file.type ===
-			'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-	) {
+	if (!file) return
+
+	if (file.type === 'text/plain') {
 		uploadTitle.innerHTML = file.name
 		const reader = new FileReader()
 		reader.readAsText(file)
 		reader.onload = e => {
-			inputTextElem.value = e.target.result
+			inputTextElem.value = e.target.result.slice(0, 5000)
+			document.querySelector('#input-chars').textContent =
+				inputTextElem.value.length
 			translate()
 		}
 	} else {
-		alert('Please upload a valid file')
+		alert('Можно загрузить только текстовый файл (.txt)')
 	}
 })
 
